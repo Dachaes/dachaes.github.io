@@ -1,0 +1,17 @@
+import Link from 'next/link';
+import { Icon } from '@/components/icon';
+import { posts, profile } from '@/data/content';
+
+export default function Home() {
+  return <>
+    <section className="hero container">
+      <div className="hero-main"><div className="hero-copy"><p className="eyebrow">DEVELOPER & NOTES</p><div className="accent-line" /><p className="hero-role">{profile.role}</p><h1>{profile.name}<span className="name-dot">.</span></h1><p className="hero-intro">{profile.intro}</p><p className="hero-description">{profile.description}</p><div className="hero-links"><Link className="button primary" href="/resume/">이력서 보기</Link><Link className="button secondary" href="/blog/">기록 둘러보기</Link></div></div>
+      <div className="portrait-art" aria-label="소현의 이니셜을 담은 그래픽"><div className="art-top">A LITTLE ABOUT ME</div><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><span className="art-spark spark-one">+</span><span className="art-spark spark-two">+</span><div className="monogram">sh<span>.</span></div><div className="art-bottom"><span>SOHYEON JEON</span><span>DEVELOP · CONNECT · GROW</span></div></div></div>
+      <div className="values">{[['code', '프론트엔드', 'Frontend'], ['layers', '서비스 전체의 흐름', 'Full-stack'], ['file', '배움의 기록', 'Writing'], ['book', '함께 나누는 경험', 'Sharing']].map(([icon, title, sub]) => <div className="value" key={title}><Icon name={icon} /><div><span>{title}</span><small>{sub}</small></div></div>)}</div>
+    </section>
+    <section className="about-section"><div className="container"><div className="section-label"><span>ABOUT THIS SPACE</span><i /></div><div className="about-grid"><h2>결과를 만들고,<br />과정을 남깁니다<span className="purple">.</span></h2><div><p>어떤 것을 만들었는지, 그리고 어떻게 만들어 왔는지.<br className="desktop-break" /> 이력과 기록을 함께 살펴볼 수 있는 공간입니다.</p><p className="muted">프론트엔드에서 시작해 서비스 전체로 시야를 넓히며,<br className="desktop-break" /> 경험 속에서 얻은 배움을 하나씩 담아갑니다.</p></div></div></div></section>
+    <section className="explore container"><div className="section-label"><span>EXPLORE</span><i /></div><div className="section-heading"><h2>조금 더 자세히</h2><p>소개부터 개발 기록까지, 관심 있는 이야기를 살펴보세요.</p></div><div className="explore-grid">{[['file', 'Resume', '이력서', '경험과 역량, 그리고 현재 집중하고 있는 것들.', '/resume/'], ['grid', 'Portfolio', '포트폴리오', '문제를 발견하고 해결해 온 프로젝트의 이야기.', '/portfolio/'], ['book', 'Blog', '블로그', '개발하며 배운 것과 오래 기억하고 싶은 생각들.', '/blog/']].map(([icon, en, title, description, href]) => <Link href={href} className="explore-card" key={href}><span className="icon-box"><Icon name={icon} size={25} /></span><span className="card-en">{en}</span><h3>{title}</h3><p>{description}</p><span className="text-link">자세히 보기</span></Link>)}</div></section>
+    <section className="recent container"><div className="section-label"><span>LATEST NOTES</span><i /></div><div className="section-heading"><h2>최근 기록</h2><Link className="text-link" href="/blog/">모든 글 보기</Link></div><div className="post-list">{posts.map(post => <Link href={`/blog/${post.slug}/`} className="post-row" key={post.slug}><div className="post-category">{post.category}<span>예시 글</span></div><div className="post-summary"><h3>{post.title}</h3><p>{post.description}</p></div><span className="post-date">{post.date}</span></Link>)}</div></section>
+    <section className="closing container"><span className="eyebrow">KEEP BUILDING, KEEP LEARNING</span><h2>다음 이야기도 이곳에.</h2><p>조금씩 더 나은 것을 만들기 위한 기록을 이어갑니다.</p></section>
+  </>;
+}

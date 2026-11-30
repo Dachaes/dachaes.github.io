@@ -1,0 +1,21 @@
+# Dependencies and generated output
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+coverage/
+
+# Local environment settings
+.env*
+!.env.example
+
+# Package manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local tooling and operating system files
+.vercel/
+.DS_Store
+Thumbs.db
