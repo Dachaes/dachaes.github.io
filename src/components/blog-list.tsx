@@ -1,12 +1,36 @@
 'use client';
-import Link from 'next/link';
 import { useState } from 'react';
-import { posts } from '@/data/content';
+import { posts, sortedPosts } from '@/data/content';
 import { Icon } from './icon';
+import { PostCard } from './post-card';
+
 export function BlogList() {
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('전체');
-  const categories = ['전체', ...new Set(posts.map(p => p.category))];
-  const filtered = posts.filter(p => (category === '전체' || category === p.category) && `${p.title} ${p.description} ${p.category}`.toLowerCase().includes(query.toLowerCase().trim()));
-  return <><div className="blog-tools"><div className="filters" aria-label="글 카테고리">{categories.map(c => <button key={c} className={category === c ? 'filter active' : 'filter'} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}</div><label className="search"><Icon name="search" size={19} /><input type="search" placeholder="글 검색" aria-label="글 검색" value={query} onChange={e => setQuery(e.target.value)} /></label></div><p className="result-count" aria-live="polite">{filtered.length}개의 기록</p><div className="post-list">{filtered.map(post => <Link href={`/blog/${post.slug}/`} className="post-row" key={post.slug}><div className="post-category">{post.category}<span>예시 글</span></div><div className="post-summary"><h2>{post.title}</h2><p>{post.description}</p></div><span className="post-date">{post.date}<small>{post.readTime} 읽기</small></span></Link>)}</div>{filtered.length === 0 && <div className="search-empty"><h2>검색 결과가 없습니다.</h2><p>다른 검색어나 카테고리로 찾아보세요.</p><button className="button secondary" onClick={() => { setQuery(''); setCategory('전체'); }}>전체 글 보기</button></div>}</>;
+  const [order, setOrder] = useState<'new' | 'old'>('new');
+  const q = query.toLowerCase().trim();
+  const list = (order === 'new' ? sortedPosts : [...sortedPosts].reverse())
+    .filter(p => `${p.title} ${p.description} ${p.category} ${p.tags.join(' ')}`.toLowerCase().includes(q));
+  return <>
+    <label className="blog-search">
+      <Icon name="search" size={18} />
+      <span className="sr-only">블로그 검색</span>
+      <input type="search" placeholder="블로그 검색" value={query} onChange={e => setQuery(e.target.value)} />
+    </label>
+    <div className="blog-tools">
+      <p className="type-small muted" aria-live="polite">{list.length} / {posts.length}</p>
+      <div className="sort-toggle" role="group" aria-label="정렬">
+        <button type="button" className={order === 'new' ? 'sort-button active' : 'sort-button'} aria-pressed={order === 'new'} onClick={() => setOrder('new')}>최신순</button>
+        <span className="sort-separator">|</span>
+        <button type="button" className={order === 'old' ? 'sort-button active' : 'sort-button'} aria-pressed={order === 'old'} onClick={() => setOrder('old')}>오래된순</button>
+      </div>
+    </div>
+    <div className="post-list">{list.map(post => <PostCard key={post.slug} post={post} />)}</div>
+    {list.length === 0 && (
+      <div className="empty-state">
+        <h2 className="type-subsection-title">검색 결과가 없습니다.</h2>
+        <p className="type-small muted">다른 검색어로 찾아보세요.</p>
+        <button type="button" className="button secondary" onClick={() => setQuery('')}>전체 글 보기</button>
+      </div>
+    )}
+  </>;
 }

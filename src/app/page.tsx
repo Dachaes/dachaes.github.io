@@ -1,17 +1,136 @@
 import Link from 'next/link';
 import { Icon } from '@/components/icon';
-import { posts, profile } from '@/data/content';
+import { PostCard } from '@/components/post-card';
+import { PortraitGraphic, ReasonGraphic } from '@/components/graphics';
+import { pathways, profile, reasons, sortedPosts, values } from '@/data/content';
+
+function SectionLabel({ children }: { children: string }) {
+  return <div className="section-label"><p className="type-label-wide">{children}</p><span /></div>;
+}
 
 export default function Home() {
+  const channels = [
+    profile.email && { href: `mailto:${profile.email}`, icon: 'mail', title: 'Email', description: '메일로 편하게 연락 주세요', external: true },
+    profile.github && { href: profile.github, icon: 'github', title: 'GitHub', description: '작업한 코드를 살펴볼 수 있어요', external: true },
+    { href: '/resume/', icon: 'file', title: 'Resume', description: '경험과 역량을 정리했어요', external: false },
+    { href: '/blog/', icon: 'book', title: 'Blog', description: '배운 것을 기록하고 있어요', external: false },
+  ].filter(Boolean) as { href: string; icon: string; title: string; description: string; external: boolean }[];
+
   return <>
-    <section className="hero container">
-      <div className="hero-main"><div className="hero-copy"><p className="eyebrow">DEVELOPER & NOTES</p><div className="accent-line" /><p className="hero-role">{profile.role}</p><h1>{profile.name}<span className="name-dot">.</span></h1><p className="hero-intro">{profile.intro}</p><p className="hero-description">{profile.description}</p><div className="hero-links"><Link className="button primary" href="/resume/">이력서 보기</Link><Link className="button secondary" href="/blog/">기록 둘러보기</Link></div></div>
-      <div className="portrait-art" aria-label="소현의 이니셜을 담은 그래픽"><div className="art-top">A LITTLE ABOUT ME</div><div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" /><span className="art-spark spark-one">+</span><span className="art-spark spark-two">+</span><div className="monogram">sh<span>.</span></div><div className="art-bottom"><span>SOHYEON JEON</span><span>DEVELOP · CONNECT · GROW</span></div></div></div>
-      <div className="values">{[['code', '프론트엔드', 'Frontend'], ['layers', '서비스 전체의 흐름', 'Full-stack'], ['file', '배움의 기록', 'Writing'], ['book', '함께 나누는 경험', 'Sharing']].map(([icon, title, sub]) => <div className="value" key={title}><Icon name={icon} /><div><span>{title}</span><small>{sub}</small></div></div>)}</div>
+    {/* HERO */}
+    <section className="hero">
+      <div className="wrap">
+        <div className="hero-frame">
+          <div className="hero-grid">
+            <div className="hero-copy">
+              <div className="accent-bar" />
+              <p className="type-body hero-tagline">{profile.tagline}</p>
+              <h1 className="type-display">{profile.name}</h1>
+              <p className="type-body hero-intro">{profile.intro.map(line => <span key={line}>{line} </span>)}</p>
+            </div>
+            <div className="hero-portrait">
+              <span className="hero-portrait-line-h" />
+              <span className="hero-portrait-line-v" />
+              <PortraitGraphic />
+            </div>
+          </div>
+          <ul className="value-strip">
+            {values.map(v => <li key={v.label}><span className="value-icon"><Icon name={v.icon} /></span><span className="type-small value-label">{v.label}</span></li>)}
+          </ul>
+        </div>
+      </div>
     </section>
-    <section className="about-section"><div className="container"><div className="section-label"><span>ABOUT THIS SPACE</span><i /></div><div className="about-grid"><h2>결과를 만들고,<br />과정을 남깁니다<span className="purple">.</span></h2><div><p>어떤 것을 만들었는지, 그리고 어떻게 만들어 왔는지.<br className="desktop-break" /> 이력과 기록을 함께 살펴볼 수 있는 공간입니다.</p><p className="muted">프론트엔드에서 시작해 서비스 전체로 시야를 넓히며,<br className="desktop-break" /> 경험 속에서 얻은 배움을 하나씩 담아갑니다.</p></div></div></div></section>
-    <section className="explore container"><div className="section-label"><span>EXPLORE</span><i /></div><div className="section-heading"><h2>조금 더 자세히</h2><p>소개부터 개발 기록까지, 관심 있는 이야기를 살펴보세요.</p></div><div className="explore-grid">{[['file', 'Resume', '이력서', '경험과 역량, 그리고 현재 집중하고 있는 것들.', '/resume/'], ['grid', 'Portfolio', '포트폴리오', '문제를 발견하고 해결해 온 프로젝트의 이야기.', '/portfolio/'], ['book', 'Blog', '블로그', '개발하며 배운 것과 오래 기억하고 싶은 생각들.', '/blog/']].map(([icon, en, title, description, href]) => <Link href={href} className="explore-card" key={href}><span className="icon-box"><Icon name={icon} size={25} /></span><span className="card-en">{en}</span><h3>{title}</h3><p>{description}</p><span className="text-link">자세히 보기</span></Link>)}</div></section>
-    <section className="recent container"><div className="section-label"><span>LATEST NOTES</span><i /></div><div className="section-heading"><h2>최근 기록</h2><Link className="text-link" href="/blog/">모든 글 보기</Link></div><div className="post-list">{posts.map(post => <Link href={`/blog/${post.slug}/`} className="post-row" key={post.slug}><div className="post-category">{post.category}<span>예시 글</span></div><div className="post-summary"><h3>{post.title}</h3><p>{post.description}</p></div><span className="post-date">{post.date}</span></Link>)}</div></section>
-    <section className="closing container"><span className="eyebrow">KEEP BUILDING, KEEP LEARNING</span><h2>다음 이야기도 이곳에.</h2><p>조금씩 더 나은 것을 만들기 위한 기록을 이어갑니다.</p></section>
+
+    {/* ABOUT */}
+    <section className="about">
+      <div className="wrap">
+        <SectionLabel>ABOUT THIS SPACE</SectionLabel>
+        <div className="about-grid">
+          {reasons.map((r, i) => (
+            <article key={r.title} className={i % 2 ? 'reason reverse' : 'reason'}>
+              <div className="reason-text">
+                <p className="type-caption reason-index">{String(i + 1).padStart(2, '0')}</p>
+                <h2 className="type-section-title reason-title">{r.title}</h2>
+                <div className="type-body reason-copy">{r.body.map(p => <p key={p}>{p}</p>)}</div>
+              </div>
+              <figure className="reason-graphic"><ReasonGraphic kind={r.graphic} /></figure>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* EXPLORE */}
+    <section className="block">
+      <div className="wrap">
+        <div className="block-frame">
+          <div className="block-heading">
+            <div>
+              <p className="type-label-wide accent">EXPLORE</p>
+              <h2 className="type-section-title">필요한 맥락에 따라<br />살펴보세요</h2>
+            </div>
+            <p className="type-small muted">이력서, 포트폴리오, 블로그에서 조금 더 자세한 이야기를 만날 수 있습니다.</p>
+          </div>
+          <div className="pathways">
+            {pathways.map((p, i) => (
+              <Link key={p.href} href={p.href} className="pathway">
+                <span className="pathway-icon"><Icon name={p.icon} size={22} /></span>
+                <span className="type-caption pathway-index">{String(i + 1).padStart(2, '0')}</span>
+                <span className="pathway-text">
+                  <span className="type-card-title">{p.title}</span>
+                  <span className="type-small muted">{p.description}</span>
+                </span>
+                <span className="pathway-arrow" aria-hidden="true">↗</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* LATEST NOTES */}
+    <section className="block block-tint">
+      <div className="wrap">
+        <div className="block-heading compact">
+          <div>
+            <p className="type-label-wide accent">LATEST NOTES</p>
+            <h2 className="type-section-title">최근 기록</h2>
+          </div>
+          <Link href="/blog/" className="type-small text-link">전체 글 보기 ↗</Link>
+        </div>
+        <div className="post-list">{sortedPosts.slice(0, 3).map(post => <PostCard key={post.slug} post={post} headingLevel="h3" />)}</div>
+      </div>
+    </section>
+
+    {/* CONTACT */}
+    <section className="block">
+      <div className="wrap">
+        <div className="block-frame contact">
+          <div className="contact-copy">
+            <p className="type-label-wide accent">CONTACT</p>
+            <h2 className="type-section-title">함께 이야기 나누고 싶다면<br />언제든 편하게 찾아 주세요.</h2>
+            <ul className="type-small dash-list">
+              <li>프로젝트나 협업 제안은 언제든 환영합니다.</li>
+              <li>작업한 내용과 배움은 블로그에서 확인할 수 있습니다.</li>
+            </ul>
+          </div>
+          <div>
+            <p className="type-caption channels-label">CHANNELS</p>
+            <div className="channels">
+              {channels.map(c => {
+                const inner = <>
+                  <span className="channel-icon"><Icon name={c.icon} size={18} /></span>
+                  <span className="channel-text"><span className="type-small channel-title">{c.title}</span><span className="type-caption muted">{c.description}</span></span>
+                  <span className="channel-arrow" aria-hidden="true">↗</span>
+                </>;
+                return c.external
+                  ? <a key={c.title} href={c.href} className="channel" target="_blank" rel="noreferrer">{inner}</a>
+                  : <Link key={c.title} href={c.href} className="channel">{inner}</Link>;
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </>;
 }

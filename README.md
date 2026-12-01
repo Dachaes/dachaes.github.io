@@ -22,10 +22,12 @@ npm run check
 
 ## 콘텐츠 수정
 
-- `src/data/content.ts`: 이름, 직무, 소개 문구 및 블로그 글. 새 글을 추가하면 상세 페이지도 자동 생성됩니다.
+- `src/data/content.ts`: 이름, 소개 문구, 홈의 가치·소개·EXPLORE 항목, 블로그 글. 새 글을 추가하면 상세 페이지도 자동 생성됩니다.
+  - `profile.email`, `profile.github`를 채우면 홈 CONTACT의 CHANNELS와 하단 아이콘에 자동으로 나타납니다.
+  - 글의 `date`는 `YYYY-MM-DD` 형식이며 최신순으로 정렬됩니다. `tags`, 선택 항목 `cover`(이미지 경로)를 지원합니다.
 - `src/app/resume/page.tsx`: 실제 경력, 기술 역량, 학력 및 활동.
 - `src/app/portfolio/page.tsx`: 실제 프로젝트 소개.
-- `src/app/globals.css`: 색상, 여백, 반응형 스타일.
+- `src/app/globals.css`: 디자인 토큰(색상·타입 스케일·라이트/다크), 레이아웃, 반응형 스타일. 색은 파일 상단의 `--brand-*` 변수에서 바꿉니다.
 
 개인 경력은 임의로 작성하지 않았으며 블로그 두 편은 예시로 표시되어 있습니다. 프로필 사진 대신 이니셜 그래픽을 사용합니다. 글 수정 후 다시 빌드해야 변경 사항이 반영됩니다. 현재 글은 TypeScript 데이터로 관리하며 MDX는 설치하지 않았습니다.
 

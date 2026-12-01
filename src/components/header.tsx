@@ -1,25 +1,38 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
-import { Icon } from './icon';
+import { profile } from '@/data/content';
+
+export const navItems = [
+  { href: '/', label: '홈' },
+  { href: '/resume/', label: '이력서' },
+  { href: '/portfolio/', label: '포트폴리오' },
+  { href: '/blog/', label: '블로그' },
+];
+
+export function isCurrent(pathname: string, href: string) {
+  if (href === '/') return pathname === '/' || pathname === '';
+  return pathname.startsWith(href.replace(/\/$/, ''));
+}
 
 export function Header() {
   const pathname = usePathname();
-  const [dark, setDark] = useState(false);
-  const [open, setOpen] = useState(false);
-  useEffect(() => { setDark(document.documentElement.dataset.theme === 'dark'); }, []);
-  const toggleTheme = () => {
-    const theme = dark ? 'light' : 'dark';
-    document.documentElement.dataset.theme = theme;
-    setDark(!dark);
-    try { localStorage.setItem('sohyeon-theme', theme); } catch {}
-  };
-  return <header className="header"><div className="header-inner">
-    <Link href="/" className="wordmark" aria-label="소현 홈" onClick={() => setOpen(false)}>sohyeon<span>.</span></Link>
-    <nav id="main-nav" className={open ? 'nav open' : 'nav'} aria-label="주 메뉴">
-      {[["/", "홈"], ["/resume/", "이력서"], ["/portfolio/", "포트폴리오"], ["/blog/", "블로그"]].map(([href, label]) => <Link key={href} href={href} aria-current={(href === '/' ? pathname === '/' : pathname.startsWith(href.replace(/\/$/, ''))) ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</Link>)}
-    </nav>
-    <div className="header-actions"><button className="icon-button" onClick={toggleTheme} aria-label={dark ? '라이트 모드로 전환' : '다크 모드로 전환'}><Icon name={dark ? 'sun' : 'moon'} size={20} /></button><button className="icon-button mobile-menu" aria-expanded={open} aria-controls="main-nav" aria-label={open ? '메뉴 닫기' : '메뉴 열기'} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} /></button></div>
-  </div></header>;
+  // 홈은 레퍼런스처럼 상단 바 없이 히어로가 첫 화면을 채웁니다.
+  if (isCurrent(pathname, '/')) return null;
+  return (
+    <header className="site-header">
+      <div className="site-header-inner">
+        <Link href="/" className="site-title-link">
+          <span className="site-title">{profile.name}</span>
+          <span className="site-subtitle">{profile.koreanRole}</span>
+        </Link>
+        <nav className="site-nav" aria-label="주 메뉴">
+          {navItems.map(({ href, label }) => {
+            const current = isCurrent(pathname, href);
+            return <Link key={href} href={href} className={current ? 'site-nav-link current' : 'site-nav-link'} aria-current={current ? 'page' : undefined}>{label}</Link>;
+          })}
+        </nav>
+      </div>
+    </header>
+  );
 }
