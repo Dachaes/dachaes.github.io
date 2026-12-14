@@ -6,19 +6,19 @@
 
   /* brand palette */
   --brand-white: #fff;
-  --brand-paper: #fbfafc;
-  --brand-section-tint: #f5f3f7;
-  --brand-ink: #282531;
-  --brand-lilac-700: #625d6d;
-  --brand-lilac-600: #746f80;
-  --brand-lilac-500: #7872a8;
-  --brand-lilac-400: #918a9d;
-  --brand-dark-paper: #101014;
-  --brand-dark-section: #15151a;
-  --brand-dark-ink: #f4f4f6;
-  --brand-dark-lilac-600: #b7b0c2;
-  --brand-dark-lilac-500: #aaa4d8;
-  --brand-dark-lilac-400: #cbc5d5;
+  --brand-paper: #fafcfb;
+  --brand-section-tint: #f1f5f2;
+  --brand-ink: #222a26;
+  --brand-green-700: #38503f;
+  --brand-green-600: #4b6b5a;
+  --brand-green-500: #5f8a72;
+  --brand-green-400: #7f9b8b;
+  --brand-dark-paper: #0f1211;
+  --brand-dark-section: #141917;
+  --brand-dark-ink: #f3f6f4;
+  --brand-dark-green-600: #a8c5b4;
+  --brand-dark-green-500: #8fbfa3;
+  --brand-dark-green-400: #c5dbce;
 
   /* type scale */
   --type-display-size: clamp(2.75rem, 5vw, 4rem);
@@ -40,50 +40,50 @@
   /* light theme */
   --paper: var(--brand-paper);
   --ink: var(--brand-ink);
-  --ink-soft: #282531cc;
-  --ink-muted: #282531ad;
-  --ink-faint: #282531a3;
-  --accent: var(--brand-lilac-600);
-  --accent-mark: var(--brand-lilac-500);
-  --accent-soft: #7872a81a;
-  --accent-line: #7872a857;
-  --link-hover: var(--brand-lilac-700);
+  --ink-soft: #222a26cc;
+  --ink-muted: #222a26ad;
+  --ink-faint: #222a26a3;
+  --accent: var(--brand-green-600);
+  --accent-mark: var(--brand-green-500);
+  --accent-soft: #5f8a721a;
+  --accent-line: #5f8a7257;
+  --link-hover: var(--brand-green-700);
   --surface: #ffffffe6;
   --surface-strong: #fffffff7;
-  --surface-muted: #f8f7fbd6;
+  --surface-muted: #f5f9f6d6;
   --section-tint: var(--brand-section-tint);
-  --chip-bg: #746f8014;
-  --border: #544e601c;
-  --border-strong: #544e602e;
+  --chip-bg: #4b6b5a14;
+  --border: #3e58491c;
+  --border-strong: #3e58492e;
   --button-text: var(--brand-white);
-  --footer-bg: #f9f8fcd6;
-  --selection: #746f8029;
-  --backdrop: linear-gradient(180deg, #fff 0%, #fbfafc 48%, #fff 100%);
+  --footer-bg: #f6faf7d6;
+  --selection: #4b6b5a29;
+  --backdrop: linear-gradient(180deg, #fff 0%, #fafcfb 48%, #fff 100%);
   color-scheme: light;
 }
 
 :root[data-theme=dark] {
   --paper: var(--brand-dark-paper);
   --ink: var(--brand-dark-ink);
-  --ink-soft: #f4f4f6d6;
-  --ink-muted: #f4f4f6ad;
-  --ink-faint: #f4f4f680;
-  --accent: var(--brand-dark-lilac-600);
-  --accent-mark: var(--brand-dark-lilac-500);
-  --accent-soft: #aaa4d81f;
-  --accent-line: #aaa4d861;
-  --link-hover: var(--brand-dark-lilac-400);
-  --surface: #17171de0;
-  --surface-strong: #1d1d24f0;
-  --surface-muted: #111116db;
+  --ink-soft: #f3f6f4d6;
+  --ink-muted: #f3f6f4ad;
+  --ink-faint: #f3f6f480;
+  --accent: var(--brand-dark-green-600);
+  --accent-mark: var(--brand-dark-green-500);
+  --accent-soft: #8fbfa31f;
+  --accent-line: #8fbfa361;
+  --link-hover: var(--brand-dark-green-400);
+  --surface: #161b18e0;
+  --surface-strong: #1c221ff0;
+  --surface-muted: #101412db;
   --section-tint: var(--brand-dark-section);
-  --chip-bg: #b7b0c217;
-  --border: #f4f4f61a;
-  --border-strong: #f4f4f629;
+  --chip-bg: #a8c5b417;
+  --border: #f3f6f41a;
+  --border-strong: #f3f6f429;
   --button-text: var(--brand-dark-paper);
-  --footer-bg: #101014eb;
-  --selection: #b7b0c238;
-  --backdrop: linear-gradient(180deg, #101014 0%, #121217 48%, #101014 100%);
+  --footer-bg: #0f1211eb;
+  --selection: #a8c5b438;
+  --backdrop: linear-gradient(180deg, #0f1211 0%, #111513 48%, #0f1211 100%);
   color-scheme: dark;
 }
 
@@ -207,7 +207,7 @@ img { max-width: 100%; display: block; }
 .hero-portrait-line-h, .hero-portrait-line-v { display: none; position: absolute; }
 .hero-portrait-line-h { right: -.75rem; bottom: 3rem; width: 5rem; height: 1px; background: color-mix(in srgb, var(--accent-mark) 36%, var(--border)); }
 .hero-portrait-line-v { bottom: 0; left: 50%; width: 1px; height: 70%; background: color-mix(in srgb, var(--border) 72%, transparent); }
-.portrait-graphic { position: relative; width: 100%; height: auto; max-height: 54svh; filter: drop-shadow(0 18px 28px rgba(21, 18, 34, .1)); }
+.portrait-graphic { position: relative; width: 100%; height: auto; max-height: 54svh; filter: drop-shadow(0 18px 28px rgba(18, 34, 26, .1)); }
 
 /* shared svg graphic styles */
 .g-surface { fill: var(--surface-strong); stroke: var(--border); }
