@@ -40,6 +40,7 @@ export const reasons = [
 
 export const pathways = [
   { href: '/resume/', icon: 'file', title: '이력서', description: '경험과 역량, 그리고 지금 집중하는 것' },
+  { href: '/career/', icon: 'pen', title: '경력기술서', description: '맡은 업무와 성과를 자세히 정리한 기록' },
   { href: '/portfolio/', icon: 'grid', title: '포트폴리오', description: '문제를 발견하고 해결해 온 프로젝트' },
   { href: '/blog/', icon: 'book', title: '블로그', description: '개발하며 배운 것과 오래 남기고 싶은 생각' },
 ];
@@ -73,7 +74,7 @@ export const posts: Post[] = [
     description: 'Next.js와 GitHub Pages로 구성한 개인 웹사이트의 구조를 소개합니다.',
     date: '2026-11-29', readTime: '3분', sample: true,
     sections: [
-      { heading: '한곳에서 연결되는 소개와 기록', body: '이 사이트는 소개, 이력서, 포트폴리오, 블로그로 이루어져 있습니다. 홈에서 전체 모습을 살펴보고 각 페이지에서 자세한 내용을 읽을 수 있도록 구성했습니다. 화면 구성을 안내하는 예시 글입니다.' },
+      { heading: '한곳에서 연결되는 소개와 기록', body: '이 사이트는 소개, 이력서, 경력기술서, 포트폴리오, 블로그로 이루어져 있습니다. 홈에서 전체 모습을 살펴보고 각 페이지에서 자세한 내용을 읽을 수 있도록 구성했습니다. 화면 구성을 안내하는 예시 글입니다.' },
       { heading: '서버 없이 배포하기', body: 'Next.js의 정적 내보내기를 사용해 페이지를 HTML 파일로 생성합니다. 빌드 결과인 out 폴더를 GitHub Pages에 배포하므로 별도의 애플리케이션 서버가 필요하지 않습니다.' },
       { heading: '콘텐츠를 업데이트하는 방법', body: '현재 글은 src/data/content.ts에서 관리합니다. 글을 추가한 후 다시 빌드하면 목록과 상세 페이지가 함께 생성됩니다. 검색과 정렬은 브라우저에서 동작합니다.' },
     ],

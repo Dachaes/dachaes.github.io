@@ -6,6 +6,7 @@ import { profile } from '@/data/content';
 export const navItems = [
   { href: '/', label: '홈' },
   { href: '/resume/', label: '이력서' },
+  { href: '/career/', label: '경력기술서' },
   { href: '/portfolio/', label: '포트폴리오' },
   { href: '/blog/', label: '블로그' },
 ];
@@ -17,8 +18,6 @@ export function isCurrent(pathname: string, href: string) {
 
 export function Header() {
   const pathname = usePathname();
-  // 홈은 레퍼런스처럼 상단 바 없이 히어로가 첫 화면을 채웁니다.
-  if (isCurrent(pathname, '/')) return null;
   return (
     <header className="site-header">
       <div className="site-header-inner">

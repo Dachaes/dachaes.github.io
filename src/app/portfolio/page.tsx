@@ -1,27 +1,28 @@
 import type { Metadata } from 'next';
-import { Icon } from '@/components/icon';
+import { ProjectList, type Project } from '@/components/project-list';
 
 export const metadata: Metadata = { title: '포트폴리오' };
 
-const outline = ['프로젝트 소개', '역할과 기여', '문제 해결 과정', '결과와 배움'];
+// 임시 내용입니다. 실제 프로젝트로 교체해 주세요.
+const projects: Project[] = [
+  {
+    name: '업무 프로젝트 A', period: '20XX.XX – 20XX.XX · 회사 A',
+    summary: '사용자용 웹 서비스의 화면을 개편한 프로젝트입니다.',
+    problem: '화면마다 구현 방식이 달라 수정이 어려웠습니다.',
+    solution: '공통 컴포넌트를 만들고 순차적으로 교체했습니다.',
+    result: '유지보수 흐름이 단순해졌습니다.',
+    skills: ['React', 'TypeScript'],
+  },
+  {
+    name: '업무 프로젝트 B', period: '20XX.XX – 20XX.XX · 회사 B',
+    summary: '내부 운영을 위한 관리자 페이지를 만든 프로젝트입니다.',
+    problem: '반복 작업을 수작업으로 처리하고 있었습니다.',
+    solution: '조회·수정·내보내기 화면을 구현했습니다.',
+    result: '처리 과정이 한곳으로 모였습니다.',
+    skills: ['Node.js', 'SQL'],
+  },
+];
 
-export default function Portfolio() {
-  return (
-    <div className="page">
-      <div className="page-heading">
-        <p className="type-label-wide accent">SELECTED WORK</p>
-        <h1 className="type-section-title">포트폴리오</h1>
-        <p className="type-body muted">무엇을 만들었는지, 어떤 고민으로 해결했는지 기록합니다.</p>
-      </div>
-      <section className="placeholder surface-card">
-        <span className="pathway-icon"><Icon name="grid" size={24} /></span>
-        <p className="type-label-wide accent">WORK IN PROGRESS</p>
-        <h2 className="type-subsection-title">프로젝트 이야기를 준비하고 있습니다.</h2>
-        <p className="type-body muted">프로젝트의 목적부터 맡은 역할, 기술적 고민과 결과까지.<br />실제 경험을 담은 포트폴리오가 이곳에 채워집니다.</p>
-      </section>
-      <ol className="outline">
-        {outline.map((o, i) => <li key={o}><span className="type-caption muted">{String(i + 1).padStart(2, '0')}</span><span className="type-small">{o}</span></li>)}
-      </ol>
-    </div>
-  );
+export default function CareerPortfolio() {
+  return <ProjectList projects={projects} />;
 }

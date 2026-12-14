@@ -69,7 +69,7 @@ export default function Home() {
               <p className="type-label-wide accent">EXPLORE</p>
               <h2 className="type-section-title">필요한 맥락에 따라<br />살펴보세요</h2>
             </div>
-            <p className="type-small muted">이력서, 포트폴리오, 블로그에서 조금 더 자세한 이야기를 만날 수 있습니다.</p>
+            <p className="type-small muted">이력서, 경력기술서, 포트폴리오, 블로그에서 조금 더 자세한 이야기를 만날 수 있습니다.</p>
           </div>
           <div className="pathways">
             {pathways.map((p, i) => (
