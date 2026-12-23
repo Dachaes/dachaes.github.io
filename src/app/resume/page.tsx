@@ -129,7 +129,7 @@ const timeline: { title: string; items: { date: string; name: string; detail?: s
 function Side({ index, title, sub }: { index: number; title: string; sub?: string }) {
   return (
     <div className="resume-side">
-      <span className="type-caption muted">{String(index).padStart(2, '0')}</span>
+      <span className="type-caption resume-side-index">{String(index).padStart(2, '0')}</span>
       <div>
         <h2 className="type-card-title">{title}</h2>
         {sub && <p className="type-caption muted resume-side-sub">{sub}</p>}
@@ -179,7 +179,7 @@ export default function Resume() {
         <dl className="resume-skills">
           {skills.map(s => (
             <div key={s.label}>
-              <dt className="type-small accent">{s.label}</dt>
+              <dt className="type-small">{s.label}</dt>
               <dd className="type-small">{s.value}</dd>
             </div>
           ))}
