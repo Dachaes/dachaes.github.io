@@ -162,7 +162,7 @@ export default function Resume() {
           {careers.map(c => (
             <li key={c.period} className="career">
               <div className="career-meta">
-                <p className="type-caption small-label">{c.period}</p>
+                <p className="type-caption small-label resume-date">{c.period}</p>
                 <p className="type-caption muted">{formatDuration(c.period)} · {c.type}</p>
               </div>
               <h3 className="type-card-title">{c.company} <span className="muted career-role">– {c.role}</span></h3>
@@ -191,7 +191,7 @@ export default function Resume() {
         <ul className="entry-list">
           {projects.map(p => (
             <li key={p.title}>
-              <p className="type-caption small-label">{p.period}{p.status && <span className="resume-status">{p.status}</span>}</p>
+              <p className="type-caption small-label resume-date">{p.period}{p.status && <span className="resume-status">{p.status}</span>}</p>
               <h3 className="type-card-title">{p.title}</h3>
               <p className="type-body muted">{p.body}</p>
             </li>
@@ -205,7 +205,7 @@ export default function Resume() {
           <ul className="resume-rows">
             {group.items.map(item => (
               <li key={item.name}>
-                <span className="type-caption accent resume-row-date">{item.date}</span>
+                <span className="type-caption accent resume-date">{item.date}</span>
                 <span className="type-small">
                   {item.name}
                   {item.detail && <span className="muted"> · {item.detail}</span>}
