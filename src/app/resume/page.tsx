@@ -193,7 +193,7 @@ export default function Resume() {
             <li key={p.title}>
               <p className="type-caption small-label resume-date">{p.period}{p.status && <span className="resume-status">{p.status}</span>}</p>
               <h3 className="type-card-title">{p.title}</h3>
-              <p className="type-body muted">{p.body}</p>
+              <p className="type-small muted">{p.body}</p>
             </li>
           ))}
         </ul>
