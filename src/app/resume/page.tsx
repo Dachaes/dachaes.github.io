@@ -122,8 +122,8 @@ const timeline: { title: string; items: { date: string; name: string; detail?: s
     { date: '2023. 11', name: '삼성 청년 SW 아카데미 1학기 프로젝트 최우수상' },
   ] },
   { title: '어학', items: [
-    { date: '일본어', name: '청해·작문 가능, 기초 회화 가능' },
-    { date: '영어', name: '독해·작문 가능, 기초 청해 가능' },
+    { date: '일본어', name: '청해·작문·기초 회화 가능' },
+    { date: '영어', name: '독해·작문·기초 청해 가능' },
   ] },
 ];
 
