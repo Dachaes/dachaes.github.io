@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { SkillLogo } from '@/components/skill-logo';
 
 export const metadata: Metadata = { title: '이력서' };
 
@@ -78,17 +79,17 @@ const skills = [
 
 const projects = [
   {
-    period: '2026. 12 – 현재', status: '개발중',
+    period: '2026. 12 – 현재', status: '개발 중',
     title: '음식 심부 온도 추정 및 관제 솔루션 개발',
     body: '열화상·RGB 일체형 카메라 영상을 컴퓨터 비전·머신러닝으로 분석해 음식의 심부 온도(품온)를 추정하고 관제하는 솔루션 개발',
   },
   {
-    period: '2026. 9 – 현재', status: '개발중',
+    period: '2026. 9 – 현재', status: '개발 중',
     title: '화재 현장 위험도 관제 시스템 개발',
     body: '도면과 센서 데이터를 연계해 공간별 위험 상태를 파악하고, 위험도 분석 결과를 시각화해 화재 현장의 안전한 진입 판단을 지원하는 시스템 개발',
   },
-  {
-    period: '2026. 1 – 현재', status: '개발중',
+  { 
+    period: '2026. 7 – 현재', status: '개발 중',
     title: '보차 혼용 도로의 보행자 사고위험 예측 및 바닥조명 연계 안전유도 솔루션 개발',
     body: '현장에 설치된 다중 카메라에서 검지한 객체 간 상관관계를 분석해 위험도를 예측하고, 바닥조명과 연계해 안전한 행동을 유도하는 솔루션 개발',
   },
@@ -168,7 +169,7 @@ export default function Resume() {
               <h3 className="type-card-title">{c.company} <span className="muted career-role">– {c.role}</span></h3>
               <p className="type-body muted">{c.summary}</p>
               {c.tasks.length > 0 && <ul className="type-small resume-bullets">{c.tasks.map(t => <li key={t}>{t}</li>)}</ul>}
-              <ul className="resume-chips">{c.skills.map(s => <li key={s} className="type-caption content-card-tag">{s}</li>)}</ul>
+              <ul className="resume-chips">{c.skills.map(s => <li key={s} className="type-caption content-card-tag"><SkillLogo name={s} />{s}</li>)}</ul>
             </li>
           ))}
         </ul>
@@ -180,7 +181,9 @@ export default function Resume() {
           {skills.map(s => (
             <div key={s.label}>
               <dt className="type-small">{s.label}</dt>
-              <dd className="type-small">{s.value}</dd>
+              <dd className="type-caption resume-skill-list">
+                {s.value.split(', ').map(name => <span key={name} className="content-card-tag resume-skill"><SkillLogo name={name} />{name}</span>)}
+              </dd>
             </div>
           ))}
         </dl>
